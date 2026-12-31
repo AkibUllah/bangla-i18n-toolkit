@@ -1,9 +1,10 @@
 // Prints raw and gzipped sizes of the built bundles. Run after `npm run build`.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
-const dist = new URL('../dist/', import.meta.url).pathname;
+const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 let files;
 try {
   files = readdirSync(dist).filter((f) => /\.(js|cjs)$/.test(f));
