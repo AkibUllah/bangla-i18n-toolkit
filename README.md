@@ -294,7 +294,9 @@ bangla-i18n-toolkit/
 npm test
 ```
 
-75 tests across nine files cover: digit conversion round-trips and parsing edge cases; Indian/western grouping, fraction bounds, negative zero and paisa-exact formatting; every date token, Bangla day periods and literal escapes; relative-time thresholds and auto words in both locales; CLDR plural categories; English teen-ordinal exceptions and Bangla suffixes; all irregular Bangla number words that appear in the 0-99 table, lakh/crore composition and cheque amounts; every BTRC operator prefix and each accepted phone notation; all three NID lengths with birth-year bounds.
+The example tests cover digit conversion round-trips and parsing edge cases, Indian/western grouping, fraction bounds, negative zero and paisa-exact formatting, every date token, Bangla day periods and literal escapes, relative-time thresholds and auto words in both locales, CLDR plural categories, English teen-ordinal exceptions and Bangla suffixes, all irregular Bangla number words that appear in the 0-99 table, lakh/crore composition and cheque amounts, every BTRC operator prefix and each accepted phone notation, and all three NID lengths with birth-year bounds.
+
+`tests/roundtrip.property.test.ts` also runs `fast-check` with a fixed seed. It checks number formatting, mixed digits, large `bigint` paisa amounts and phone styles. A failure includes the seed, the replay path and a reduced counterexample.
 
 ## Roadmap
 
