@@ -1,8 +1,9 @@
 // Assembles the static playground into _site/: the page from site/ plus the built ESM bundle.
 // Run after `npm run build` (the `site` npm script does both).
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('../', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = `${root}dist/`;
 const out = `${root}_site/`;
 
